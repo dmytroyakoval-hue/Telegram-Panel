@@ -45,15 +45,15 @@ node --test i18n/ && pnpm build
 
 ## Запуск своей сборки
 
-Образ `ghcr.io/moeacgx/telegram-panel` — китайский оригинал. Нужен свой образ из этой ветки:
+Образ `ghcr.io/moeacgx/telegram-panel` — китайский оригинал. Своя сборка из этой ветки описана в `docker-compose.ru.yml` в корне репозитория:
 
 ```bash
-docker build -t telegram-panel-ru .
-TP_IMAGE=telegram-panel-ru docker compose up -d
+docker compose -f docker-compose.ru.yml up -d --build
 ```
 
-В `docker-compose.yml` для своей сборки обязательно:
+- Панель: http://127.0.0.1:5080/ui (только с этого компьютера).
+- Данные: `~/Telegram-Panel-data` (база, сессии, пароль панели) — вне репозитория.
+- Автозапуск: `restart: unless-stopped` + Docker Desktop с автозапуском при входе в систему.
+- Самообновление выключено (`TELEGRAM_PANEL_UPDATE_MODE=image`): иначе панель скачает бинарник автора в `/data/app-current` и запустит его вместо этой сборки, интерфейс снова станет китайским. Обновление — только пересборкой: синхронизировать форк, влить `main` в `ru`, выполнить команду выше.
 
-- `pull_policy: never` (или убрать строку), иначе compose попробует скачать образ из registry;
-- `TP_UPDATE_MODE=image` — иначе встроенное самообновление скачает бинарник автора в `/data/app-current` и запустит его вместо вашей сборки (интерфейс снова станет китайским);
-- `UpdateCheck__Repository: "dmytroyakoval-hue/Telegram-Panel"` — чтобы проверка обновлений смотрела на форк, а не на оригинал.
+Пересборка не трогает данные: сессии и база лежат в `~/Telegram-Panel-data`.
