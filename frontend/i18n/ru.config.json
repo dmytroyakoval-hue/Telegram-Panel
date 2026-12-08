@@ -1,0 +1,39 @@
+{
+  "_comment": "Файлы и строки, которые нельзя переводить в коде: они сравниваются с ответами сервера (там текст остаётся китайским). На экране их всё равно переведёт runtime.mjs.",
+  "skipFiles": [
+    "src/utils/telegramStatus.ts"
+  ],
+  "keepLiterals": [
+    "暂无可用执行账号"
+  ],
+  "_fileOverrides": "Перевод фразы только в конкретном файле, когда общий перевод из ru.json там не подходит по смыслу.",
+  "fileOverrides": {
+    "src/views/Login.vue": {
+      "账号": "Логин"
+    },
+    "src/components/TaskConfigForm.vue": {
+      "关闭": "Выкл."
+    },
+    "src/components/DirectMessagingTaskConfigForm.vue": {
+      "关闭": "Выкл."
+    },
+    "src/views/Accounts.vue": {
+      "用户ID": "User ID"
+    }
+  },
+  "_contextOverrides": "Перевод фразы в файле только там, где в 160 символах перед ней встречается before.",
+  "contextOverrides": [
+    {
+      "file": "src/views/Tasks.vue",
+      "before": "skipIfLastMessageFromSelf ?",
+      "text": "关闭",
+      "ru": "выкл."
+    }
+  ],
+  "serverRoots": [
+    "../src/TelegramPanel.Web",
+    "../src/TelegramPanel.Core",
+    "../src/TelegramPanel.Data",
+    "../src/TelegramPanel.Modules.Abstractions"
+  ]
+}

@@ -1,12 +1,13 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'node:path'
+import telegramPanelRu from './i18n/vite-plugin-ru.mjs'
 
 const panelApiTarget = process.env.VITE_PANEL_API_TARGET || 'http://localhost:5000'
 
 export default defineConfig({
   base: '/ui/',
-  plugins: [vue()],
+  plugins: [telegramPanelRu(), vue()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
